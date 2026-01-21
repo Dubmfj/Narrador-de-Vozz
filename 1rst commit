@@ -1,0 +1,44 @@
+import pyttsx3
+
+engine = pyttsx3.init()
+engine.setProperty('rate', 125)
+engine.setProperty('volume', 1.0)
+voices = engine.getProperty('voices')
+engine.setProperty('voice', voices[0].id)
+
+preguntas = [
+    {
+        "pregunta": "¿Cuál es el equipo más ganador de la Champions League?",
+        "opciones": ["Real Madrid", "Manchester United", "Bayern Munich", "AC Milan"],
+        "respuesta_correcta": "A"
+    }
+]
+
+puntuacion = 0
+
+for i, pregunta in enumerate(preguntas):
+    print(f"\n--- Pregunta {i+1} ---")
+    engine.say(pregunta["pregunta"])
+    engine.runAndWait()
+    
+    for j, opcion in enumerate(pregunta["opciones"]):
+        letra = chr(65 + j)
+        print(f"{letra}: {opcion}")
+        engine.say(f"Opción {letra}: {opcion}")
+        engine.runAndWait()
+    
+    respuesta = input("\nTu respuesta (A, B, C, D): ").upper()
+    
+    if respuesta == pregunta["respuesta_correcta"]:
+        engine.say("¡Correcto!")
+        engine.runAndWait()
+        print("¡Correcto!")
+        puntuacion += 1
+    else:
+        engine.say("Incorrecto")
+        engine.runAndWait()
+        print("Incorrecto")
+
+engine.say(f"Tu puntaje final es: {puntuacion} de {len(preguntas)}")
+print(f"\nPuntaje final: {puntuacion}/{len(preguntas)}")
+engine.runAndWait()
